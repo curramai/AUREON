@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUREON FITNESS CLUB — Elite Wellness, Miami</title>
+<meta name="description" content="AUREON Fitness Club — Miami's most exclusive gym. Premium training, world-class facilities, certified coaches. Start your transformation today.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #111111;
+  --charcoal: #1D1D1D;
+  --gold: #D4AF37;
+  --gold-light: #F0CD60;
+  --orange: #FF6B35;
+  --orange-dark: #E0521C;
+  --white: #F7F7F7;
+  --platinum: #EAEAEA;
+  --mid: #888888;
+  --dark2: #222222;
+  --dark3: #2A2A2A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+h1,h2,h3,.display{font-family:'Bebas Neue',sans-serif;letter-spacing:0.04em}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#111}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ── NAV ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:999;padding:0 5%;height:76px;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+#nav.scrolled{background:rgba(17,17,17,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(212,175,55,.15)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.16em;color:var(--white);text-decoration:none}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:36px;list-style:none;align-items:center}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,247,247,.7);text-decoration:none;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--orange))!important;color:var(--black)!important;padding:11px 26px;border-radius:50px;font-weight:600!important;font-size:12px!important;letter-spacing:.14em!important}
+.nav-cta::after{display:none!important}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.nav-hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:.3s}
+
+/* ── HERO ── */
+#hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.hero-slide.active{opacity:1}
+.hero-bg{position:absolute;inset:-5%;background-size:cover;background-position:center;transition:transform 10s ease;filter:brightness(.45)}
+.hero-slide.active .hero-bg{transform:scale(1.06)}
+.slide-1 .hero-bg{background:linear-gradient(160deg,#0a0a0a 0%,#1a1200 40%,#2a1800 100%)}
+.slide-2 .hero-bg{background:linear-gradient(160deg,#0a0a0a 0%,#1a0a00 40%,#250e00 100%)}
+.slide-3 .hero-bg{background:linear-gradient(160deg,#0a0a0a 0%,#0a1020 40%,#10182a 100%)}
+
+/* Gym SVG overlays */
+.hero-gym-art{position:absolute;inset:0;opacity:.25;pointer-events:none}
+
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.4) 50%,rgba(0,0,0,.2) 100%)}
+.hero-bottom-fade{position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(to top,var(--black),transparent)}
+
+.hero-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;max-width:820px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:20px;opacity:0;transform:translateY(20px);transition:.7s .1s}
+.hero-slide.active .hero-eyebrow{opacity:1;transform:translateY(0)}
+.eyebrow-line{width:32px;height:1px;background:var(--gold)}
+.eyebrow-text{font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,9vw,120px);line-height:.95;color:var(--white);margin-bottom:20px;opacity:0;transform:translateY(32px);transition:.8s .25s}
+.hero-slide.active .hero-title{opacity:1;transform:translateY(0)}
+.hero-title .accent{color:var(--gold);display:block}
+.hero-sub{font-size:clamp(15px,1.8vw,18px);font-weight:300;color:rgba(247,247,247,.75);line-height:1.7;margin-bottom:40px;max-width:500px;opacity:0;transform:translateY(24px);transition:.7s .42s}
+.hero-slide.active .hero-sub{opacity:1;transform:translateY(0)}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;opacity:0;transform:translateY(20px);transition:.6s .58s}
+.hero-slide.active .hero-btns{opacity:1;transform:translateY(0)}
+
+.btn-gold{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gold),var(--orange));color:var(--black);font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:16px 36px;border-radius:50px;text-decoration:none;border:none;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 8px 32px rgba(212,175,55,.35)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(212,175,55,.45)}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--white);font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:15px 36px;border-radius:50px;text-decoration:none;border:1px solid rgba(247,247,247,.3);cursor:pointer;transition:all .25s}
+.btn-ghost:hover{background:rgba(247,247,247,.08);border-color:var(--gold);color:var(--gold)}
+
+.hero-stats{position:absolute;bottom:80px;right:6vw;display:flex;gap:32px;z-index:2;opacity:0;transform:translateX(30px);transition:.8s .7s}
+.hero-slide.active .hero-stats{opacity:1;transform:translateX(0)}
+.hero-stat{text-align:right}
+.hero-stat .num{font-family:'Bebas Neue',sans-serif;font-size:36px;background:linear-gradient(135deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.hero-stat .lbl{font-size:11px;color:rgba(247,247,247,.5);letter-spacing:.12em;text-transform:uppercase}
+
+.hero-dots{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:10}
+.hdot{width:28px;height:3px;border-radius:2px;background:rgba(255,255,255,.2);cursor:pointer;transition:.4s}
+.hdot.active{background:var(--gold);width:52px}
+
+/* ── SECTION SHARED ── */
+section{position:relative}
+.section-pad{padding:110px 8vw}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:16px}
+.eyebrow .line{width:28px;height:1px;background:var(--gold)}
+.eyebrow .txt{font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,5vw,68px);line-height:1;color:var(--white);margin-bottom:8px}
+.section-title .gold{color:var(--gold)}
+.section-title .orange{color:var(--orange)}
+.section-sub{font-size:16px;font-weight:300;color:rgba(247,247,247,.55);line-height:1.8;max-width:520px}
+
+/* curved divider */
+.curve-top{position:absolute;top:-1px;left:0;right:0;height:80px;overflow:hidden;z-index:2}
+.curve-top svg{position:absolute;bottom:0;width:100%;height:100%}
+.curve-bottom{position:absolute;bottom:-1px;left:0;right:0;height:80px;overflow:hidden;z-index:2}
+.curve-bottom svg{position:absolute;top:0;width:100%;height:100%}
+
+/* ── STATS ── */
+#stats{background:var(--charcoal);padding:90px 8vw}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;border-radius:24px;overflow:hidden;border:1px solid rgba(212,175,55,.15)}
+.stat-card{background:var(--dark2);padding:48px 24px;text-align:center;transition:.3s;cursor:default;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(212,175,55,.06),rgba(255,107,53,.04));opacity:0;transition:.4s}
+.stat-card:hover::before{opacity:1}
+.stat-card:hover{background:#252525;transform:translateY(-4px)}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,5vw,72px);background:linear-gradient(135deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:8px}
+.stat-label{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,247,247,.5)}
+
+/* ── PROGRAMS ── */
+#programs{background:var(--black);padding:110px 8vw}
+.programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px}
+.prog-card{background:var(--charcoal);border-radius:28px;padding:36px 28px;border:1px solid rgba(212,175,55,.08);position:relative;overflow:hidden;transition:.4s;cursor:default}
+.prog-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(212,175,55,.07),rgba(255,107,53,.05));border-radius:28px;opacity:0;transition:.4s}
+.prog-card:hover{transform:translateY(-8px);border-color:rgba(212,175,55,.3);box-shadow:0 24px 64px rgba(0,0,0,.6)}
+.prog-card:hover::after{opacity:1}
+.prog-icon{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,rgba(212,175,55,.15),rgba(255,107,53,.1));display:flex;align-items:center;justify-content:center;margin-bottom:24px;border:1px solid rgba(212,175,55,.2)}
+.prog-icon svg{width:26px;height:26px;stroke:var(--gold);stroke-width:1.8}
+.prog-name{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--white);margin-bottom:12px;letter-spacing:.06em}
+.prog-tag{display:inline-block;background:rgba(212,175,55,.12);color:var(--gold);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:4px 12px;border-radius:50px;margin-bottom:16px}
+.prog-desc{font-size:14px;color:rgba(247,247,247,.5);line-height:1.7;margin-bottom:20px}
+.prog-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.prog-list li{font-size:13px;color:rgba(247,247,247,.6);display:flex;align-items:center;gap:8px}
+.prog-list li::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0}
+
+/* ── TEAM ── */
+#team{background:var(--charcoal);padding:110px 8vw}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.team-card{border-radius:28px;overflow:hidden;position:relative;border:1px solid rgba(212,175,55,.1);background:var(--dark2);transition:.4s;cursor:default}
+.team-card:hover{transform:translateY(-6px);box-shadow:0 24px 64px rgba(0,0,0,.5);border-color:rgba(212,175,55,.3)}
+.team-photo{height:260px;position:relative;overflow:hidden}
+.team-photo-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .5s}
+.team-card:hover .team-photo-bg{transform:scale(1.05)}
+.team-overlay{position:absolute;inset:0;background:linear-gradient(to top,var(--dark2) 0%,transparent 60%)}
+.team-badge{position:absolute;top:16px;right:16px;background:linear-gradient(135deg,var(--gold),var(--orange));color:var(--black);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 14px;border-radius:50px}
+.team-body{padding:24px}
+.team-name{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--white);margin-bottom:4px;letter-spacing:.08em}
+.team-role{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.team-detail{font-size:13px;color:rgba(247,247,247,.5);line-height:1.6}
+.team-cert{display:inline-flex;align-items:center;gap:6px;background:rgba(212,175,55,.1);color:rgba(212,175,55,.8);font-size:10px;font-weight:600;letter-spacing:.1em;padding:4px 10px;border-radius:50px;margin-top:12px;margin-right:6px}
+
+/* ── TRANSFORMATIONS ── */
+#transformations{background:var(--black);padding:110px 8vw}
+.transform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.transform-card{background:var(--charcoal);border-radius:28px;overflow:hidden;border:1px solid rgba(212,175,55,.1);transition:.4s}
+.transform-card:hover{transform:translateY(-6px);box-shadow:0 24px 64px rgba(0,0,0,.5);border-color:rgba(212,175,55,.25)}
+.before-after{display:grid;grid-template-columns:1fr 1fr;height:220px;position:relative}
+.ba-side{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.ba-label{position:absolute;top:12px;left:12px;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:4px 10px;border-radius:50px}
+.ba-label.before{background:rgba(0,0,0,.6);color:rgba(247,247,247,.6)}
+.ba-label.after{background:linear-gradient(135deg,var(--gold),var(--orange));color:var(--black)}
+.ba-divider{position:absolute;top:0;bottom:0;left:50%;width:2px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);z-index:5}
+.transform-body{padding:24px}
+.transform-name{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--white);margin-bottom:4px}
+.transform-period{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.transform-stats{display:flex;gap:16px;margin-bottom:14px}
+.ts{text-align:center;flex:1;background:rgba(212,175,55,.06);border-radius:14px;padding:10px 8px;border:1px solid rgba(212,175,55,.1)}
+.ts .v{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold)}
+.ts .u{font-size:10px;color:rgba(247,247,247,.45);letter-spacing:.1em;text-transform:uppercase}
+.transform-quote{font-size:13px;color:rgba(247,247,247,.5);line-height:1.7;font-style:italic}
+
+/* ── SUPPLEMENTS ── */
+#supplements{background:var(--charcoal);padding:110px 8vw}
+.supps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px}
+.supp-card{background:var(--dark2);border-radius:28px;overflow:hidden;border:1px solid rgba(212,175,55,.1);transition:.4s;position:relative}
+.supp-card:hover{transform:translateY(-8px);border-color:rgba(212,175,55,.35);box-shadow:0 28px 72px rgba(0,0,0,.6)}
+.supp-img{height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.supp-badge{position:absolute;top:12px;left:12px;background:linear-gradient(135deg,var(--gold),var(--orange));color:var(--black);font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:4px 10px;border-radius:50px}
+.supp-body{padding:22px}
+.supp-name{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--white);margin-bottom:4px;letter-spacing:.06em;line-height:1.1}
+.supp-tagline{font-size:11px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+.supp-benefits{list-style:none;margin-bottom:16px}
+.supp-benefits li{font-size:12px;color:rgba(247,247,247,.55);display:flex;align-items:center;gap:6px;padding:3px 0}
+.supp-benefits li::before{content:'✓';color:var(--gold);font-size:11px;font-weight:700}
+.supp-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid rgba(212,175,55,.1)}
+.supp-price{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--gold)}
+.supp-price span{font-family:'Outfit',sans-serif;font-size:12px;color:rgba(247,247,247,.4)}
+.supp-stars{font-size:11px;color:var(--gold);letter-spacing:2px}
+.btn-buy{background:linear-gradient(135deg,var(--gold),var(--orange));color:var(--black);font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:10px 20px;border-radius:50px;border:none;cursor:pointer;transition:.3s;margin-top:14px;width:100%}
+.btn-buy:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,175,55,.4)}
+
+/* ── AI SECTION ── */
+#ai{background:var(--black);padding:110px 8vw}
+.ai-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.ai-form-wrap{background:var(--charcoal);border-radius:32px;padding:40px;border:1px solid rgba(212,175,55,.15);position:relative;overflow:hidden}
+.ai-form-wrap::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(212,175,55,.12) 0%,transparent 70%);pointer-events:none}
+.ai-form-wrap::after{content:'';position:absolute;bottom:-40px;left:-40px;width:150px;height:150px;background:radial-gradient(circle,rgba(255,107,53,.08) 0%,transparent 70%);pointer-events:none}
+.ai-form-title{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--white);margin-bottom:6px}
+.ai-form-sub{font-size:14px;color:rgba(247,247,247,.45);margin-bottom:32px}
+.form-group{margin-bottom:20px}
+.form-label{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,247,247,.5);margin-bottom:8px;display:block}
+.form-input,.form-select{width:100%;background:var(--dark3);border:1px solid rgba(212,175,55,.1);border-radius:16px;padding:14px 18px;font-family:'Outfit',sans-serif;font-size:14px;color:var(--white);outline:none;transition:.3s;appearance:none}
+.form-input:focus,.form-select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.1)}
+.form-select option{background:var(--charcoal)}
+.ai-result{background:var(--charcoal);border-radius:32px;padding:40px;border:1px solid rgba(212,175,55,.15);display:none}
+.ai-result.show{display:block}
+.ai-result-title{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--gold);margin-bottom:24px;letter-spacing:.06em}
+.ai-rec{background:var(--dark2);border-radius:20px;padding:20px;margin-bottom:16px;border:1px solid rgba(212,175,55,.1)}
+.ai-rec-label{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+.ai-rec-value{font-size:15px;color:var(--white);font-weight:500}
+.ai-rec-detail{font-size:13px;color:rgba(247,247,247,.45);margin-top:4px}
+
+/* ── MEMBERSHIPS ── */
+#memberships{background:var(--charcoal);padding:110px 8vw}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.plan-card{background:var(--dark2);border-radius:32px;padding:40px 32px;border:1px solid rgba(212,175,55,.1);transition:.4s;position:relative;overflow:hidden}
+.plan-card:hover{transform:translateY(-8px);box-shadow:0 28px 80px rgba(0,0,0,.5)}
+.plan-card.featured{background:linear-gradient(160deg,#1f1800,#2a1e00);border-color:var(--gold);box-shadow:0 0 60px rgba(212,175,55,.12)}
+.plan-card.featured::before{content:'MOST POPULAR';position:absolute;top:0;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--orange));color:var(--black);font-size:10px;font-weight:700;letter-spacing:.2em;padding:6px 24px;border-radius:0 0 14px 14px}
+.plan-name{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--white);margin-bottom:4px;letter-spacing:.08em}
+.plan-price{display:flex;align-items:baseline;gap:4px;margin:20px 0}
+.plan-price .amount{font-family:'Bebas Neue',sans-serif;font-size:56px;background:linear-gradient(135deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.plan-price .period{font-size:14px;color:rgba(247,247,247,.4)}
+.plan-features{list-style:none;margin:24px 0 32px}
+.plan-features li{font-size:14px;color:rgba(247,247,247,.65);display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.plan-features li::before{content:'';width:8px;height:8px;background:var(--gold);border-radius:50%;flex-shrink:0}
+.plan-features li.locked{color:rgba(247,247,247,.25)}
+.plan-features li.locked::before{background:rgba(247,247,247,.15)}
+
+/* ── TESTIMONIALS ── */
+#testimonials{background:var(--black);padding:110px 8vw}
+.testi-rating{display:flex;align-items:center;gap:16px;margin:12px 0 56px}
+.testi-stars{font-size:24px;color:var(--gold);letter-spacing:3px}
+.testi-score{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--white)}
+.testi-count{font-size:13px;color:rgba(247,247,247,.35)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi-card{background:var(--charcoal);border-radius:28px;padding:32px 28px;border:1px solid rgba(212,175,55,.08);transition:.4s}
+.testi-card:hover{transform:translateY(-6px);border-color:rgba(212,175,55,.25);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.testi-quote{font-size:14px;color:rgba(247,247,247,.7);line-height:1.8;font-style:italic;margin-bottom:24px;position:relative}
+.testi-quote::before{content:'"';font-family:'Bebas Neue',sans-serif;font-size:80px;color:rgba(212,175,55,.08);position:absolute;top:-24px;left:-12px;line-height:1}
+.testi-author{display:flex;align-items:center;gap:14px}
+.testi-avatar{width:46px;height:46px;border-radius:50%;border:2px solid rgba(212,175,55,.3);overflow:hidden;flex-shrink:0}
+.testi-name{font-size:14px;font-weight:600;color:var(--white)}
+.testi-role{font-size:11px;color:rgba(212,175,55,.7);letter-spacing:.1em}
+.testi-stars-sm{font-size:11px;color:var(--gold);letter-spacing:2px;margin-top:2px}
+
+/* ── CONTACT ── */
+#contact{background:var(--charcoal);padding:110px 8vw}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-info-item{display:flex;gap:18px;margin-bottom:32px;align-items:flex-start}
+.ci-icon{width:52px;height:52px;background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(255,107,53,.08));border:1px solid rgba(212,175,55,.2);border-radius:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-icon svg{width:20px;height:20px;stroke:var(--gold);stroke-width:1.8}
+.ci-label{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(212,175,55,.7);margin-bottom:4px}
+.ci-value{font-size:15px;color:var(--white)}
+.ci-value a{color:var(--white);text-decoration:none;transition:.3s}
+.ci-value a:hover{color:var(--gold)}
+.contact-form{background:var(--dark2);border-radius:32px;padding:40px;border:1px solid rgba(212,175,55,.12)}
+.contact-form-title{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);margin-bottom:28px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* ── FOOTER ── */
+footer{background:var(--black);padding:70px 8vw 36px;border-top:1px solid rgba(212,175,55,.1)}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+.footer-brand h3{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.16em;color:var(--white);margin-bottom:16px}
+.footer-brand h3 span{color:var(--gold)}
+.footer-brand p{font-size:13px;color:rgba(247,247,247,.4);line-height:1.9;margin-bottom:28px}
+.footer-socials{display:flex;gap:12px}
+.footer-social{width:40px;height:40px;background:var(--charcoal);border:1px solid rgba(212,175,55,.15);border-radius:14px;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:.3s}
+.footer-social:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-3px)}
+.footer-social svg{width:16px;height:16px;stroke:rgba(247,247,247,.6);stroke-width:2}
+.footer-social:hover svg{stroke:var(--black)}
+.footer-col h4{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a{font-size:13px;color:rgba(247,247,247,.4);text-decoration:none;transition:.3s}
+.footer-col ul li a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-bottom p{font-size:12px;color:rgba(247,247,247,.25)}
+.footer-legal{display:flex;gap:24px}
+.footer-legal a{font-size:12px;color:rgba(247,247,247,.25);text-decoration:none;transition:.3s}
+.footer-legal a:hover{color:var(--gold)}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-up.d1{transition-delay:.1s}.fade-up.d2{transition-delay:.2s}.fade-up.d3{transition-delay:.3s}.fade-up.d4{transition-delay:.4s}.fade-up.d5{transition-delay:.5s}
+.fade-in{opacity:0;transition:opacity .8s}
+.fade-in.visible{opacity:1}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .supps-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr;gap:40px}
+}
+@media(max-width:900px){
+  .section-pad{padding:70px 5vw}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .programs-grid,.team-grid,.transform-grid,.plans-grid,.testi-grid{grid-template-columns:1fr}
+  .ai-inner,.contact-inner{grid-template-columns:1fr;gap:48px}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:76px;left:0;right:0;background:rgba(17,17,17,.97);backdrop-filter:blur(20px);padding:32px 5%;gap:24px;border-bottom:1px solid rgba(212,175,55,.1)}
+  .nav-links.open a{font-size:15px;color:var(--white)}
+  .hero-stats{display:none}
+  .footer-top{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .supps-grid{grid-template-columns:1fr}
+  .before-after{height:160px}
+  .programs-grid{gap:16px}
+  #stats{padding:60px 5vw}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">AUREON<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#supplements">Store</a></li>
+    <li><a href="#memberships">Memberships</a></li>
+    <li><a href="#contact" class="nav-cta">Join Now</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-slides">
+
+    <!-- Slide 1 -->
+    <div class="hero-slide slide-1 active">
+      <div class="hero-bg"></div>
+      <!-- gym interior art -->
+      <svg class="hero-gym-art" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <!-- floor -->
+        <rect x="0" y="680" width="1400" height="220" fill="rgba(30,20,0,.6)"/>
+        <!-- perspective floor lines -->
+        <line x1="700" y1="680" x2="0" y2="900" stroke="rgba(212,175,55,.06)" stroke-width="1"/>
+        <line x1="700" y1="680" x2="350" y2="900" stroke="rgba(212,175,55,.06)" stroke-width="1"/>
+        <line x1="700" y1="680" x2="1050" y2="900" stroke="rgba(212,175,55,.06)" stroke-width="1"/>
+        <line x1="700" y1="680" x2="1400" y2="900" stroke="rgba(212,175,55,.06)" stroke-width="1"/>
+        <!-- barbell rack silhouette -->
+        <rect x="900" y="480" width="12" height="200" fill="rgba(180,140,30,.4)"/>
+        <rect x="1050" y="480" width="12" height="200" fill="rgba(180,140,30,.4)"/>
+        <rect x="880" y="490" width="200" height="8" rx="4" fill="rgba(180,140,30,.5)"/>
+        <!-- weight plates -->
+        <ellipse cx="890" cy="550" rx="28" ry="50" fill="rgba(212,175,55,.18)" stroke="rgba(212,175,55,.3)" stroke-width="1.5"/>
+        <ellipse cx="1070" cy="550" rx="28" ry="50" fill="rgba(212,175,55,.18)" stroke="rgba(212,175,55,.3)" stroke-width="1.5"/>
+        <!-- cable machine -->
+        <rect x="200" y="380" width="80" height="300" rx="8" fill="rgba(30,20,0,.7)" stroke="rgba(212,175,55,.15)" stroke-width="1"/>
+        <circle cx="240" cy="420" r="40" fill="rgba(50,35,0,.8)" stroke="rgba(212,175,55,.2)" stroke-width="1.5"/>
+        <!-- mirrors -->
+        <rect x="0" y="100" width="300" height="580" fill="rgba(212,175,55,.03)" stroke="rgba(212,175,55,.1)" stroke-width="1"/>
+        <rect x="310" y="100" width="300" height="580" fill="rgba(212,175,55,.02)" stroke="rgba(212,175,55,.08)" stroke-width="1"/>
+        <!-- ceiling lights -->
+        <ellipse cx="350" cy="50" rx="80" ry="20" fill="rgba(212,175,55,.15)"/>
+        <ellipse cx="700" cy="50" rx="80" ry="20" fill="rgba(212,175,55,.15)"/>
+        <ellipse cx="1050" cy="50" rx="80" ry="20" fill="rgba(212,175,55,.15)"/>
+        <!-- light beams -->
+        <polygon points="310,50 390,50 500,680 200,680" fill="rgba(212,175,55,.02)"/>
+        <polygon points="660,50 740,50 850,680 550,680" fill="rgba(212,175,55,.02)"/>
+        <polygon points="1010,50 1090,50 1200,680 900,680" fill="rgba(212,175,55,.02)"/>
+        <!-- AUREON text on wall -->
+        <text x="620" y="340" text-anchor="middle" font-family="sans-serif" font-size="64" font-weight="900" fill="rgba(212,175,55,.05)" letter-spacing="24">AUREON</text>
+      </svg>
+      <div class="hero-overlay"></div>
+      <div class="hero-bottom-fade"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Miami's #1 Elite Fitness Club</span></div>
+        <h1 class="hero-title">Train<br><span class="accent">Beyond</span><br>Limits</h1>
+        <p class="hero-sub">Elite fitness, personalized coaching, and world-class facilities.</p>
+        <div class="hero-btns">
+          <a href="#memberships" class="btn-gold">Start Your Transformation</a>
+          <a href="#programs" class="btn-ghost">Explore Programs</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">15K+</div><div class="lbl">Members</div></div>
+        <div class="hero-stat"><div class="num">50+</div><div class="lbl">Coaches</div></div>
+        <div class="hero-stat"><div class="num">98%</div><div class="lbl">Satisfaction</div></div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hero-slide slide-2">
+      <div class="hero-bg"></div>
+      <svg class="hero-gym-art" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice">
+        <!-- training session art -->
+        <rect x="0" y="700" width="1400" height="200" fill="rgba(20,8,0,.6)"/>
+        <!-- trainer silhouette -->
+        <ellipse cx="700" cy="840" rx="300" ry="60" fill="rgba(0,0,0,.4)"/>
+        <!-- dumbbell rows -->
+        <rect x="300" y="650" width="60" height="50" rx="6" fill="rgba(30,15,0,.7)"/>
+        <rect x="380" y="650" width="60" height="50" rx="6" fill="rgba(30,15,0,.7)"/>
+        <rect x="460" y="650" width="60" height="50" rx="6" fill="rgba(30,15,0,.7)"/>
+        <rect x="540" y="650" width="60" height="50" rx="6" fill="rgba(30,15,0,.7)"/>
+        <!-- energy lines -->
+        <path d="M0 400 Q350 350 700 420 Q1050 490 1400 380" stroke="rgba(255,107,53,.08)" stroke-width="2" fill="none"/>
+        <path d="M0 450 Q350 400 700 470 Q1050 540 1400 430" stroke="rgba(212,175,55,.06)" stroke-width="1.5" fill="none"/>
+        <!-- hexagon pattern -->
+        <polygon points="600,200 660,200 690,250 660,300 600,300 570,250" fill="none" stroke="rgba(212,175,55,.06)" stroke-width="1"/>
+        <polygon points="700,200 760,200 790,250 760,300 700,300 670,250" fill="none" stroke="rgba(255,107,53,.06)" stroke-width="1"/>
+        <polygon points="800,200 860,200 890,250 860,300 800,300 770,250" fill="none" stroke="rgba(212,175,55,.06)" stroke-width="1"/>
+        <text x="700" y="140" text-anchor="middle" font-family="sans-serif" font-size="96" font-weight="900" fill="rgba(255,107,53,.04)" letter-spacing="8">PERFORMANCE</text>
+      </svg>
+      <div class="hero-overlay"></div>
+      <div class="hero-bottom-fade"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Results-Driven Training</span></div>
+        <h1 class="hero-title">Built For<br><span class="accent">Perfor-</span><br><span class="accent">mance</span></h1>
+        <p class="hero-sub">Results-driven programs designed by elite experts.</p>
+        <div class="hero-btns">
+          <a href="#memberships" class="btn-gold">Join Today</a>
+          <a href="#team" class="btn-ghost">Meet the Team</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="hero-slide slide-3">
+      <div class="hero-bg"></div>
+      <svg class="hero-gym-art" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice">
+        <!-- wellness / yoga art -->
+        <circle cx="700" cy="450" r="350" fill="rgba(30,40,60,.15)" stroke="rgba(80,120,200,.06)" stroke-width="2"/>
+        <circle cx="700" cy="450" r="250" fill="none" stroke="rgba(80,120,200,.06)" stroke-width="1.5"/>
+        <circle cx="700" cy="450" r="150" fill="none" stroke="rgba(212,175,55,.06)" stroke-width="1"/>
+        <!-- mandala lines -->
+        <line x1="350" y1="450" x2="1050" y2="450" stroke="rgba(212,175,55,.04)" stroke-width="1"/>
+        <line x1="700" y1="100" x2="700" y2="800" stroke="rgba(212,175,55,.04)" stroke-width="1"/>
+        <line x1="453" y1="203" x2="947" y2="697" stroke="rgba(80,120,200,.04)" stroke-width="1"/>
+        <line x1="947" y1="203" x2="453" y2="697" stroke="rgba(80,120,200,.04)" stroke-width="1"/>
+        <!-- lotus petals -->
+        <ellipse cx="700" cy="350" rx="40" ry="80" fill="rgba(212,175,55,.04)" transform="rotate(0 700 450)"/>
+        <ellipse cx="700" cy="350" rx="40" ry="80" fill="rgba(212,175,55,.04)" transform="rotate(45 700 450)"/>
+        <ellipse cx="700" cy="350" rx="40" ry="80" fill="rgba(212,175,55,.04)" transform="rotate(90 700 450)"/>
+        <ellipse cx="700" cy="350" rx="40" ry="80" fill="rgba(212,175,55,.04)" transform="rotate(135 700 450)"/>
+        <text x="700" y="880" text-anchor="middle" font-family="sans-serif" font-size="72" font-weight="900" fill="rgba(212,175,55,.04)" letter-spacing="20">WELLNESS</text>
+      </svg>
+      <div class="hero-overlay"></div>
+      <div class="hero-bottom-fade"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Complete Wellness Studio</span></div>
+        <h1 class="hero-title">Strength.<br><span class="accent">Balance.</span><br>Recovery.</h1>
+        <p class="hero-sub">Complete wellness under one roof.</p>
+        <div class="hero-btns">
+          <a href="#memberships" class="btn-gold">Explore Memberships</a>
+          <a href="#programs" class="btn-ghost">Our Studios</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-dots">
+    <div class="hdot active" onclick="goSlide(0)"></div>
+    <div class="hdot" onclick="goSlide(1)"></div>
+    <div class="hdot" onclick="goSlide(2)"></div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-card fade-up"><div class="stat-num">15,000+</div><div class="stat-label">Active Members</div></div>
+    <div class="stat-card fade-up d1"><div class="stat-num">50+</div><div class="stat-label">Certified Coaches</div></div>
+    <div class="stat-card fade-up d2"><div class="stat-num">98%</div><div class="stat-label">Client Satisfaction</div></div>
+    <div class="stat-card fade-up d3"><div class="stat-num">24/7</div><div class="stat-label">Access Available</div></div>
+  </div>
+</section>
+
+<!-- ═══ PROGRAMS ═══ -->
+<section id="programs" class="section-pad">
+  <div class="eyebrow fade-up"><div class="line"></div><span class="txt">Training Programs</span></div>
+  <h2 class="section-title fade-up d1">Train Like<br><span class="gold">a Champion</span></h2>
+  <p class="section-sub fade-up d2">Six world-class disciplines. One elite facility. Infinite possibilities.</p>
+
+  <div class="programs-grid">
+    <!-- Personal Training -->
+    <div class="prog-card fade-up d1">
+      <div class="prog-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <div class="prog-tag">1-on-1</div>
+      <div class="prog-name">Personal Training</div>
+      <p class="prog-desc">Achieve your goals faster with a fully personalized approach crafted around your body and lifestyle.</p>
+      <ul class="prog-list">
+        <li>Customized training plans</li>
+        <li>Body composition analysis</li>
+        <li>Weekly progress tracking</li>
+      </ul>
+    </div>
+    <!-- Strength -->
+    <div class="prog-card fade-up d2">
+      <div class="prog-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 6.5l11 11"/><path d="M21 3l-5 5"/><path d="M3 21l5-5"/><path d="M3 6.5h3v11H3z"/><path d="M18 6.5h3v11h-3z"/><path d="M6 12h12"/></svg></div>
+      <div class="prog-tag">Power</div>
+      <div class="prog-name">Strength Training</div>
+      <p class="prog-desc">Build raw power and a physique that commands respect using science-based progressive overload systems.</p>
+      <ul class="prog-list">
+        <li>Modern premium equipment</li>
+        <li>Progressive overload systems</li>
+        <li>Professional guidance</li>
+      </ul>
+    </div>
+    <!-- Yoga -->
+    <div class="prog-card fade-up d3">
+      <div class="prog-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+      <div class="prog-tag">Mind & Body</div>
+      <div class="prog-name">Yoga Studio</div>
+      <p class="prog-desc">Reconnect mind and body in our serene studio space. Daily classes for all skill levels.</p>
+      <ul class="prog-list">
+        <li>Daily morning & evening classes</li>
+        <li>Stress reduction protocols</li>
+        <li>Flexibility improvement</li>
+      </ul>
+    </div>
+    <!-- Pilates -->
+    <div class="prog-card fade-up d1">
+      <div class="prog-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 12h8M12 8v8"/></svg></div>
+      <div class="prog-tag">Core</div>
+      <div class="prog-name">Pilates Studio</div>
+      <p class="prog-desc">Sculpt deep core strength and move with purpose. Perfect for all ages and fitness backgrounds.</p>
+      <ul class="prog-list">
+        <li>Core strengthening focus</li>
+        <li>Mobility improvement</li>
+        <li>Injury prevention</li>
+      </ul>
+    </div>
+    <!-- Functional -->
+    <div class="prog-card fade-up d2">
+      <div class="prog-icon"><svg viewBox="0 0 24 24" fill="none"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <div class="prog-tag">Athletic</div>
+      <div class="prog-name">Functional Training</div>
+      <p class="prog-desc">Move better in every area of life. Athletic conditioning meets real-world performance.</p>
+      <ul class="prog-list">
+        <li>Athletic performance</li>
+        <li>High-intensity conditioning</li>
+        <li>Agility & coordination</li>
+      </ul>
+    </div>
+    <!-- Recovery -->
+    <div class="prog-card fade-up d3">
+      <div class="prog-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+      <div class="prog-tag">Restore</div>
+      <div class="prog-name">Recovery Zone</div>
+      <p class="prog-desc">The elite edge is in your recovery. Dedicated protocols to reduce fatigue and rebuild faster.</p>
+      <ul class="prog-list">
+        <li>Dedicated stretching area</li>
+        <li>Recovery protocols</li>
+        <li>Mobility sessions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TEAM ═══ -->
+<section id="team" class="section-pad" style="background:var(--charcoal)">
+  <div class="eyebrow fade-up"><div class="line"></div><span class="txt">Our Specialists</span></div>
+  <h2 class="section-title fade-up d1">Meet The<br><span class="gold">Elite Team</span></h2>
+  <p class="section-sub fade-up d2">Hand-picked professionals at the top of their fields, here to guide your transformation.</p>
+
+  <div class="team-grid">
+    <!-- Trainer 1 -->
+    <div class="team-card fade-up d1">
+      <div class="team-photo">
+        <div class="team-photo-bg" style="background:linear-gradient(160deg,#1a1200,#2a1e00,#1a0a00)">
+          <svg viewBox="0 0 300 260" width="300" height="260" xmlns="http://www.w3.org/2000/svg">
+            <defs><radialGradient id="bg1" cx="50%" cy="40%"><stop offset="0%" stop-color="#3a2800"/><stop offset="100%" stop-color="#0a0800"/></radialGradient></defs>
+            <rect width="300" height="260" fill="url(#bg1)"/>
+            <!-- silhouette -->
+            <circle cx="150" cy="70" r="38" fill="#C8A030" opacity=".6"/>
+            <path d="M90 260 Q90 150 150 140 Q210 150 210 260Z" fill="#8B6020" opacity=".5"/>
+            <!-- subtle muscles lines -->
+            <path d="M130 160 Q150 155 170 160" stroke="#D4AF37" stroke-width="1" fill="none" opacity=".3"/>
+            <text x="150" y="240" text-anchor="middle" font-family="sans-serif" font-size="10" fill="rgba(212,175,55,.3)" letter-spacing="2">CERTIFIED TRAINER</text>
+          </svg>
+        </div>
+        <div class="team-overlay"></div>
+        <div class="team-badge">Head Coach</div>
+      </div>
+      <div class="team-body">
+        <div class="team-name">Marcus Rivera</div>
+        <div class="team-role">Certified Personal Trainer</div>
+        <div class="team-detail">12 years experience · Specializes in body recomposition and elite athletic performance</div>
+        <span class="team-cert">NSCA-CPT</span><span class="team-cert">FMS L2</span>
+      </div>
+    </div>
+
+    <!-- Nutritionist -->
+    <div class="team-card fade-up d2">
+      <div class="team-photo">
+        <div class="team-photo-bg" style="background:linear-gradient(160deg,#0a1020,#10182a,#0a1020)">
+          <svg viewBox="0 0 300 260" width="300" height="260" xmlns="http://www.w3.org/2000/svg">
+            <defs><radialGradient id="bg2" cx="50%" cy="40%"><stop offset="0%" stop-color="#1a2840"/><stop offset="100%" stop-color="#050810"/></radialGradient></defs>
+            <rect width="300" height="260" fill="url(#bg2)"/>
+            <circle cx="150" cy="70" r="38" fill="#7090C0" opacity=".5"/>
+            <path d="M90 260 Q90 150 150 140 Q210 150 210 260Z" fill="#4060A0" opacity=".4"/>
+            <circle cx="150" cy="110" r="6" fill="#D4AF37" opacity=".4"/>
+            <text x="150" y="240" text-anchor="middle" font-family="sans-serif" font-size="10" fill="rgba(212,175,55,.3)" letter-spacing="2">SPORTS NUTRITION</text>
+          </svg>
+        </div>
+        <div class="team-overlay"></div>
+        <div class="team-badge">Nutrition</div>
+      </div>
+      <div class="team-body">
+        <div class="team-name">Dr. Sofia Chen</div>
+        <div class="team-role">Sports Nutritionist</div>
+        <div class="team-detail">PhD Sports Nutrition · 9 years coaching elite athletes and executives to peak condition</div>
+        <span class="team-cert">RD, CSSD</span><span class="team-cert">PhD Nutrition</span>
+      </div>
+    </div>
+
+    <!-- Strength Coach -->
+    <div class="team-card fade-up d3">
+      <div class="team-photo">
+        <div class="team-photo-bg" style="background:linear-gradient(160deg,#1a0800,#2a1200,#1a0400)">
+          <svg viewBox="0 0 300 260" width="300" height="260" xmlns="http://www.w3.org/2000/svg">
+            <defs><radialGradient id="bg3" cx="50%" cy="40%"><stop offset="0%" stop-color="#3a1800"/><stop offset="100%" stop-color="#0a0400"/></radialGradient></defs>
+            <rect width="300" height="260" fill="url(#bg3)"/>
+            <circle cx="150" cy="70" r="38" fill="#E08030" opacity=".5"/>
+            <path d="M90 260 Q90 150 150 140 Q210 150 210 260Z" fill="#A05020" opacity=".45"/>
+            <rect x="100" y="170" width="100" height="8" rx="4" fill="#FF6B35" opacity=".2"/>
+            <text x="150" y="240" text-anchor="middle" font-family="sans-serif" font-size="10" fill="rgba(212,175,55,.3)" letter-spacing="2">STRENGTH COACH</text>
+          </svg>
+        </div>
+        <div class="team-overlay"></div>
+        <div class="team-badge">Strength</div>
+      </div>
+      <div class="team-body">
+        <div class="team-name">James Okafor</div>
+        <div class="team-role">Strength & Conditioning Coach</div>
+        <div class="team-detail">Former NCAA coach · 15+ years building elite strength in professional athletes</div>
+        <span class="team-cert">CSCS</span><span class="team-cert">USAW L2</span>
+      </div>
+    </div>
+
+    <!-- Yoga -->
+    <div class="team-card fade-up d1">
+      <div class="team-photo">
+        <div class="team-photo-bg" style="background:linear-gradient(160deg,#0a1218,#101820,#080e14)">
+          <svg viewBox="0 0 300 260" width="300" height="260" xmlns="http://www.w3.org/2000/svg">
+            <defs><radialGradient id="bg4" cx="50%" cy="40%"><stop offset="0%" stop-color="#182030"/><stop offset="100%" stop-color="#040608"/></radialGradient></defs>
+            <rect width="300" height="260" fill="url(#bg4)"/>
+            <circle cx="150" cy="70" r="38" fill="#6090A0" opacity=".45"/>
+            <path d="M90 260 Q90 150 150 140 Q210 150 210 260Z" fill="#4070A0" opacity=".35"/>
+            <!-- lotus -->
+            <path d="M150 130 Q160 110 170 130 Q160 140 150 130Z" fill="rgba(212,175,55,.15)"/>
+            <path d="M150 130 Q140 110 130 130 Q140 140 150 130Z" fill="rgba(212,175,55,.15)"/>
+            <text x="150" y="240" text-anchor="middle" font-family="sans-serif" font-size="10" fill="rgba(212,175,55,.3)" letter-spacing="2">YOGA INSTRUCTOR</text>
+          </svg>
+        </div>
+        <div class="team-overlay"></div>
+        <div class="team-badge">Yoga</div>
+      </div>
+      <div class="team-body">
+        <div class="team-name">Priya Nair</div>
+        <div class="team-role">Yoga Instructor</div>
+        <div class="team-detail">E-RYT 500 · Ashtanga & Vinyasa specialist. 11 years guiding transformative practice</div>
+        <span class="team-cert">E-RYT 500</span><span class="team-cert">YACEP</span>
+      </div>
+    </div>
+
+    <!-- Pilates -->
+    <div class="team-card fade-up d2">
+      <div class="team-photo">
+        <div class="team-photo-bg" style="background:linear-gradient(160deg,#180a20,#201028,#100818)">
+          <svg viewBox="0 0 300 260" width="300" height="260" xmlns="http://www.w3.org/2000/svg">
+            <defs><radialGradient id="bg5" cx="50%" cy="40%"><stop offset="0%" stop-color="#281238"/><stop offset="100%" stop-color="#060310"/></radialGradient></defs>
+            <rect width="300" height="260" fill="url(#bg5)"/>
+            <circle cx="150" cy="70" r="38" fill="#9060C0" opacity=".45"/>
+            <path d="M90 260 Q90 150 150 140 Q210 150 210 260Z" fill="#7040A0" opacity=".35"/>
+            <circle cx="150" cy="120" r="12" fill="rgba(212,175,55,.12)" stroke="rgba(212,175,55,.2)" stroke-width="1"/>
+            <text x="150" y="240" text-anchor="middle" font-family="sans-serif" font-size="10" fill="rgba(212,175,55,.3)" letter-spacing="2">PILATES SPECIALIST</text>
+          </svg>
+        </div>
+        <div class="team-overlay"></div>
+        <div class="team-badge">Pilates</div>
+      </div>
+      <div class="team-body">
+        <div class="team-name">Isabella Torres</div>
+        <div class="team-role">Pilates Specialist</div>
+        <div class="team-detail">PMA-CPT certified · Reformer & mat specialist focused on rehabilitation and core mastery</div>
+        <span class="team-cert">PMA-CPT</span><span class="team-cert">STOTT L3</span>
+      </div>
+    </div>
+
+    <!-- PT -->
+    <div class="team-card fade-up d3">
+      <div class="team-photo">
+        <div class="team-photo-bg" style="background:linear-gradient(160deg,#0a1a0a,#101e10,#060e06)">
+          <svg viewBox="0 0 300 260" width="300" height="260" xmlns="http://www.w3.org/2000/svg">
+            <defs><radialGradient id="bg6" cx="50%" cy="40%"><stop offset="0%" stop-color="#142814"/><stop offset="100%" stop-color="#020802"/></radialGradient></defs>
+            <rect width="300" height="260" fill="url(#bg6)"/>
+            <circle cx="150" cy="70" r="38" fill="#408040" opacity=".5"/>
+            <path d="M90 260 Q90 150 150 140 Q210 150 210 260Z" fill="#286028" opacity=".4"/>
+            <path d="M130 150 L170 150 M150 130 L150 170" stroke="rgba(212,175,55,.25)" stroke-width="2"/>
+            <text x="150" y="240" text-anchor="middle" font-family="sans-serif" font-size="10" fill="rgba(212,175,55,.3)" letter-spacing="2">PHYSICAL THERAPIST</text>
+          </svg>
+        </div>
+        <div class="team-overlay"></div>
+        <div class="team-badge">Recovery</div>
+      </div>
+      <div class="team-body">
+        <div class="team-name">Dr. Carlos Medina</div>
+        <div class="team-role">Physical Therapist</div>
+        <div class="team-detail">DPT · Sports rehabilitation specialist helping athletes return stronger from injury</div>
+        <span class="team-cert">DPT</span><span class="team-cert">SCS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRANSFORMATIONS ═══ -->
+<section id="transformations" class="section-pad">
+  <div class="eyebrow fade-up"><div class="line"></div><span class="txt">Member Results</span></div>
+  <h2 class="section-title fade-up d1">Real People.<br><span class="orange">Real Results.</span></h2>
+  <p class="section-sub fade-up d2">Transformations achieved through dedication, expert guidance, and the Aureon system.</p>
+
+  <div class="transform-grid">
+    <div class="transform-card fade-up d1">
+      <div class="before-after">
+        <div class="ba-side" style="background:linear-gradient(160deg,#1a1a1a,#111)">
+          <span class="ba-label before">Before</span>
+          <svg viewBox="0 0 120 200" width="90" height="150"><circle cx="60" cy="40" r="24" fill="#444"/><path d="M25 200 Q25 100 60 90 Q95 100 95 200Z" fill="#3a3a3a"/></svg>
+        </div>
+        <div class="ba-side" style="background:linear-gradient(160deg,#1a1200,#2a1800)">
+          <span class="ba-label after">After</span>
+          <svg viewBox="0 0 120 200" width="90" height="150"><circle cx="60" cy="40" r="24" fill="#C8A030"/><path d="M28 200 Q28 100 60 88 Q92 100 92 200Z" fill="#8B6020"/></svg>
+        </div>
+        <div class="ba-divider"></div>
+      </div>
+      <div class="transform-body">
+        <div class="transform-name">Alex Morales</div>
+        <div class="transform-period">12-Week Transformation</div>
+        <div class="transform-stats">
+          <div class="ts"><div class="v">-32</div><div class="u">lbs lost</div></div>
+          <div class="ts"><div class="v">+8%</div><div class="u">muscle</div></div>
+          <div class="ts"><div class="v">12</div><div class="u">weeks</div></div>
+        </div>
+        <p class="transform-quote">"Aureon changed everything. Best investment of my life, period."</p>
+      </div>
+    </div>
+
+    <div class="transform-card fade-up d2">
+      <div class="before-after">
+        <div class="ba-side" style="background:linear-gradient(160deg,#1a1a1a,#111)">
+          <span class="ba-label before">Before</span>
+          <svg viewBox="0 0 120 200" width="90" height="150"><circle cx="60" cy="40" r="22" fill="#4a4a4a"/><path d="M28 200 Q28 100 60 92 Q92 100 92 200Z" fill="#3a3a3a"/></svg>
+        </div>
+        <div class="ba-side" style="background:linear-gradient(160deg,#0a0800,#181000)">
+          <span class="ba-label after">After</span>
+          <svg viewBox="0 0 120 200" width="90" height="150"><circle cx="60" cy="40" r="22" fill="#E08030"/><path d="M30 200 Q30 95 60 86 Q90 95 90 200Z" fill="#A05020"/></svg>
+        </div>
+        <div class="ba-divider"></div>
+      </div>
+      <div class="transform-body">
+        <div class="transform-name">Sarah Williams</div>
+        <div class="transform-period">20-Week Athletic Journey</div>
+        <div class="transform-stats">
+          <div class="ts"><div class="v">+18</div><div class="u">lbs muscle</div></div>
+          <div class="ts"><div class="v">-6%</div><div class="u">body fat</div></div>
+          <div class="ts"><div class="v">20</div><div class="u">weeks</div></div>
+        </div>
+        <p class="transform-quote">"I never thought I could look and feel this athletic. The coaches here are on another level."</p>
+      </div>
+    </div>
+
+    <div class="transform-card fade-up d3">
+      <div class="before-after">
+        <div class="ba-side" style="background:linear-gradient(160deg,#1a1a1a,#0a0a0a)">
+          <span class="ba-label before">Before</span>
+          <svg viewBox="0 0 120 200" width="90" height="150"><circle cx="60" cy="40" r="23" fill="#404040"/><path d="M26 200 Q26 100 60 90 Q94 100 94 200Z" fill="#363636"/></svg>
+        </div>
+        <div class="ba-side" style="background:linear-gradient(160deg,#0a1020,#10182a)">
+          <span class="ba-label after">After</span>
+          <svg viewBox="0 0 120 200" width="90" height="150"><circle cx="60" cy="40" r="23" fill="#6090C0"/><path d="M29 200 Q29 98 60 88 Q91 98 91 200Z" fill="#4060A0"/></svg>
+        </div>
+        <div class="ba-divider"></div>
+      </div>
+      <div class="transform-body">
+        <div class="transform-name">David Park</div>
+        <div class="transform-period">16-Week Performance</div>
+        <div class="transform-stats">
+          <div class="ts"><div class="v">+40%</div><div class="u">strength</div></div>
+          <div class="ts"><div class="v">-24</div><div class="u">lbs</div></div>
+          <div class="ts"><div class="v">16</div><div class="u">weeks</div></div>
+        </div>
+        <p class="transform-quote">"From desk job burnout to competing in my first triathlon. Aureon made this possible."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SUPPLEMENTS ═══ -->
+<section id="supplements" class="section-pad">
+  <div class="eyebrow fade-up"><div class="line"></div><span class="txt">Aureon Store</span></div>
+  <h2 class="section-title fade-up d1">Premium<br><span class="gold">Supplements</span></h2>
+  <p class="section-sub fade-up d2">Science-formulated performance nutrition, exclusively crafted for Aureon members.</p>
+
+  <div class="supps-grid">
+    <!-- Whey -->
+    <div class="supp-card fade-up d1">
+      <div class="supp-img" style="background:linear-gradient(160deg,#1a1200,#2e1e00)">
+        <div class="supp-badge">Best Seller</div>
+        <svg viewBox="0 0 200 220" width="120" height="160" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="s1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D4AF37"/><stop offset="100%" stop-color="#FF6B35"/></linearGradient></defs>
+          <rect x="40" y="30" width="120" height="170" rx="16" fill="#1a1200" stroke="url(#s1)" stroke-width="2"/>
+          <rect x="40" y="30" width="120" height="50" rx="16" fill="url(#s1)" opacity=".9"/>
+          <rect x="40" y="60" width="120" height="20" fill="url(#s1)" opacity=".9"/>
+          <text x="100" y="52" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="900" fill="#111" letter-spacing="3">AUREON</text>
+          <text x="100" y="100" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="900" fill="#D4AF37" letter-spacing="1">PREMIUM</text>
+          <text x="100" y="118" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#F7F7F7">WHEY PROTEIN</text>
+          <line x1="55" y1="128" x2="145" y2="128" stroke="rgba(212,175,55,.3)" stroke-width="1"/>
+          <text x="100" y="146" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(247,247,247,.5)" letter-spacing="1">25G PROTEIN</text>
+          <text x="100" y="164" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(247,247,247,.35)" letter-spacing="1">FAST ABSORPTION</text>
+          <text x="100" y="190" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(247,247,247,.25)">NET WT 2 LB (907g)</text>
+        </svg>
+      </div>
+      <div class="supp-body">
+        <div class="supp-name">Aureon Premium<br>Whey Protein</div>
+        <div class="supp-tagline">Fast Absorption Formula</div>
+        <ul class="supp-benefits">
+          <li>25g Protein per serving</li>
+          <li>5.5g BCAAs included</li>
+          <li>Fast absorption formula</li>
+          <li>Low sugar, great taste</li>
+        </ul>
+        <div class="supp-footer">
+          <div><div class="supp-price">$54<span>.99</span></div><div class="supp-stars">★★★★★ 4.9</div></div>
+        </div>
+        <button class="btn-buy">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Creatine -->
+    <div class="supp-card fade-up d2">
+      <div class="supp-img" style="background:linear-gradient(160deg,#0a0a0a,#1a1a1a)">
+        <div class="supp-badge">Performance</div>
+        <svg viewBox="0 0 200 220" width="120" height="160" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="s2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#888"/><stop offset="100%" stop-color="#D4AF37"/></linearGradient></defs>
+          <rect x="40" y="30" width="120" height="170" rx="16" fill="#0d0d0d" stroke="url(#s2)" stroke-width="2"/>
+          <rect x="40" y="30" width="120" height="50" rx="16" fill="#222" />
+          <rect x="40" y="60" width="120" height="20" fill="#222"/>
+          <text x="100" y="52" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="900" fill="#D4AF37" letter-spacing="3">AUREON</text>
+          <text x="100" y="100" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="900" fill="#EAEAEA" letter-spacing="1">CREATINE</text>
+          <text x="100" y="116" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#888" letter-spacing="2">MONOHYDRATE</text>
+          <line x1="55" y1="126" x2="145" y2="126" stroke="rgba(212,175,55,.3)" stroke-width="1"/>
+          <text x="100" y="144" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(247,247,247,.5)" letter-spacing="1">5G PURE CREATINE</text>
+          <text x="100" y="160" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(247,247,247,.35)" letter-spacing="1">MICRONIZED</text>
+          <text x="100" y="190" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(247,247,247,.25)">60 SERVINGS</text>
+        </svg>
+      </div>
+      <div class="supp-body">
+        <div class="supp-name">Aureon Creatine<br>Monohydrate</div>
+        <div class="supp-tagline">Pure Micronized Formula</div>
+        <ul class="supp-benefits">
+          <li>5g pure creatine per serving</li>
+          <li>Increased strength output</li>
+          <li>Improved performance</li>
+          <li>Faster recovery</li>
+        </ul>
+        <div class="supp-footer">
+          <div><div class="supp-price">$34<span>.99</span></div><div class="supp-stars">★★★★★ 4.8</div></div>
+        </div>
+        <button class="btn-buy">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Magnesium -->
+    <div class="supp-card fade-up d3">
+      <div class="supp-img" style="background:linear-gradient(160deg,#0a1020,#101828)">
+        <div class="supp-badge">Recovery</div>
+        <svg viewBox="0 0 200 220" width="120" height="160" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="s3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4060A0"/><stop offset="100%" stop-color="#D4AF37"/></linearGradient></defs>
+          <rect x="40" y="30" width="120" height="170" rx="16" fill="#0a0e1a" stroke="url(#s3)" stroke-width="2"/>
+          <rect x="40" y="30" width="120" height="50" rx="16" fill="#101828"/>
+          <rect x="40" y="60" width="120" height="20" fill="#101828"/>
+          <text x="100" y="52" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="900" fill="#D4AF37" letter-spacing="3">AUREON</text>
+          <text x="100" y="100" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="900" fill="#8090D0" letter-spacing="1">MAGNESIUM</text>
+          <text x="100" y="116" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4060A0" letter-spacing="2">RECOVERY</text>
+          <line x1="55" y1="126" x2="145" y2="126" stroke="rgba(212,175,55,.3)" stroke-width="1"/>
+          <text x="100" y="144" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(247,247,247,.5)" letter-spacing="1">MUSCLE RECOVERY</text>
+          <text x="100" y="160" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(247,247,247,.35)" letter-spacing="1">SLEEP SUPPORT</text>
+          <text x="100" y="190" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(247,247,247,.25)">90 CAPSULES</text>
+        </svg>
+      </div>
+      <div class="supp-body">
+        <div class="supp-name">Aureon Magnesium<br>Recovery</div>
+        <div class="supp-tagline">Sleep & Recovery Formula</div>
+        <ul class="supp-benefits">
+          <li>Muscle recovery support</li>
+          <li>Better sleep quality</li>
+          <li>Reduced fatigue</li>
+          <li>Premium absorption</li>
+        </ul>
+        <div class="supp-footer">
+          <div><div class="supp-price">$28<span>.99</span></div><div class="supp-stars">★★★★★ 4.9</div></div>
+        </div>
+        <button class="btn-buy">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Bundle -->
+    <div class="supp-card fade-up d4" style="border-color:rgba(212,175,55,.3)">
+      <div class="supp-img" style="background:linear-gradient(160deg,#1a1200,#2a1e00,#1a1200)">
+        <div class="supp-badge">Save 25%</div>
+        <svg viewBox="0 0 200 220" width="130" height="170" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="s4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D4AF37"/><stop offset="50%" stop-color="#FF6B35"/><stop offset="100%" stop-color="#D4AF37"/></linearGradient></defs>
+          <!-- 3 small tubs -->
+          <rect x="20" y="70" width="55" height="130" rx="10" fill="#1a1200" stroke="#D4AF37" stroke-width="1.5"/>
+          <rect x="72" y="50" width="55" height="150" rx="10" fill="#0d0d0d" stroke="#FF6B35" stroke-width="1.5"/>
+          <rect x="124" y="70" width="55" height="130" rx="10" fill="#0a0e1a" stroke="#4060A0" stroke-width="1.5"/>
+          <!-- labels -->
+          <text x="47" y="125" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#D4AF37" letter-spacing="1">WHEY</text>
+          <text x="99" y="120" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#FF6B35" letter-spacing="1">CREATINE</text>
+          <text x="151" y="125" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#4080C0" letter-spacing="0">MAG</text>
+          <!-- BUNDLE label -->
+          <rect x="45" y="20" width="110" height="28" rx="14" fill="url(#s4)"/>
+          <text x="100" y="38" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="900" fill="#111" letter-spacing="3">BUNDLE</text>
+        </svg>
+      </div>
+      <div class="supp-body">
+        <div class="supp-name">Aureon Performance<br>Bundle</div>
+        <div class="supp-tagline">Complete Stack · Save 25%</div>
+        <ul class="supp-benefits">
+          <li>Whey Protein (2 lb)</li>
+          <li>Creatine Monohydrate (60sv)</li>
+          <li>Magnesium Recovery (90 caps)</li>
+          <li>Free shaker & guide</li>
+        </ul>
+        <div class="supp-footer">
+          <div><div class="supp-price">$99<span>.99</span></div><div class="supp-stars">★★★★★ 5.0</div></div>
+        </div>
+        <button class="btn-buy" style="background:linear-gradient(135deg,var(--gold),var(--orange))">Get the Bundle</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AI ASSESSMENT ═══ -->
+<section id="ai" class="section-pad">
+  <div class="eyebrow fade-up"><div class="line"></div><span class="txt">AI-Powered</span></div>
+  <h2 class="section-title fade-up d1">Free Fitness<br><span class="gold">Assessment</span></h2>
+
+  <div class="ai-inner" style="margin-top:56px">
+    <div>
+      <p style="font-size:16px;font-weight:300;color:rgba(247,247,247,.55);line-height:1.9;margin-bottom:28px" class="fade-up d2">Our AI engine analyzes your profile in seconds and recommends the ideal training plan, membership tier, and supplement stack — personalized for you.</p>
+      <div style="display:flex;flex-direction:column;gap:16px" class="fade-up d3">
+        <div style="display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--charcoal);border-radius:18px;border:1px solid rgba(212,175,55,.1)">
+          <div style="width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,rgba(212,175,55,.2),rgba(255,107,53,.1));display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div><div style="font-size:13px;font-weight:600;color:var(--white);margin-bottom:2px">Instant Analysis</div><div style="font-size:12px;color:rgba(247,247,247,.4)">Results in under 5 seconds</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--charcoal);border-radius:18px;border:1px solid rgba(212,175,55,.1)">
+          <div style="width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,rgba(212,175,55,.2),rgba(255,107,53,.1));display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg>
+          </div>
+          <div><div style="font-size:13px;font-weight:600;color:var(--white);margin-bottom:2px">Personalized Plan</div><div style="font-size:12px;color:rgba(247,247,247,.4)">Tailored to your body and goals</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--charcoal);border-radius:18px;border:1px solid rgba(212,175,55,.1)">
+          <div style="width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,rgba(212,175,55,.2),rgba(255,107,53,.1));display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div><div style="font-size:13px;font-weight:600;color:var(--white);margin-bottom:2px">No Obligation</div><div style="font-size:12px;color:rgba(247,247,247,.4)">100% free, no signup required</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="ai-form-wrap fade-up d2" id="aiFormWrap">
+        <div class="ai-form-title">Your Profile</div>
+        <div class="ai-form-sub">Answer 4 questions. Get your custom plan.</div>
+        <div class="form-group">
+          <label class="form-label">Your Age</label>
+          <select class="form-select" id="aiAge">
+            <option value="">Select age range</option>
+            <option>18–24</option><option>25–34</option><option>35–44</option><option>45–54</option><option>55+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Current Weight</label>
+          <select class="form-select" id="aiWeight">
+            <option value="">Select range</option>
+            <option>Under 140 lbs</option><option>140–170 lbs</option><option>170–200 lbs</option><option>200–230 lbs</option><option>230+ lbs</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Primary Goal</label>
+          <select class="form-select" id="aiGoal">
+            <option value="">Select your goal</option>
+            <option value="loss">Weight Loss</option><option value="muscle">Build Muscle</option><option value="perf">Athletic Performance</option><option value="wellness">General Wellness</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Activity Level</label>
+          <select class="form-select" id="aiLevel">
+            <option value="">Select level</option>
+            <option value="beginner">Beginner (0–1x/week)</option><option value="moderate">Moderate (2–3x/week)</option><option value="active">Active (4–5x/week)</option><option value="athlete">Athlete (6+x/week)</option>
+          </select>
+        </div>
+        <button class="btn-gold" style="width:100%;justify-content:center;border-radius:16px" onclick="runAI()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Analyze My Profile
+        </button>
+      </div>
+
+      <div class="ai-result" id="aiResult">
+        <div class="ai-result-title">Your Custom Plan</div>
+        <div class="ai-rec" id="aiTrainRec">
+          <div class="ai-rec-label">Recommended Program</div>
+          <div class="ai-rec-value" id="aiTrainVal">—</div>
+          <div class="ai-rec-detail" id="aiTrainDetail"></div>
+        </div>
+        <div class="ai-rec" id="aiMembRec">
+          <div class="ai-rec-label">Recommended Membership</div>
+          <div class="ai-rec-value" id="aiMembVal">—</div>
+          <div class="ai-rec-detail" id="aiMembDetail"></div>
+        </div>
+        <div class="ai-rec" id="aiSuppRec">
+          <div class="ai-rec-label">Recommended Supplements</div>
+          <div class="ai-rec-value" id="aiSuppVal">—</div>
+          <div class="ai-rec-detail" id="aiSuppDetail"></div>
+        </div>
+        <button class="btn-gold" style="width:100%;justify-content:center;border-radius:16px;margin-top:8px" onclick="resetAI()">Start Over</button>
+        <a href="#contact" class="btn-ghost" style="width:100%;justify-content:center;border-radius:16px;margin-top:12px;display:flex">Book a Free Tour</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MEMBERSHIPS ═══ -->
+<section id="memberships" class="section-pad" style="background:var(--charcoal)">
+  <div class="eyebrow fade-up"><div class="line"></div><span class="txt">Membership Plans</span></div>
+  <h2 class="section-title fade-up d1">Choose Your<br><span class="gold">Level</span></h2>
+  <p class="section-sub fade-up d2">Every membership includes full facility access. What sets them apart is how far you want to go.</p>
+
+  <div class="plans-grid">
+    <div class="plan-card fade-up d1">
+      <div class="plan-name">Essential</div>
+      <p style="font-size:13px;color:rgba(247,247,247,.4);margin-top:4px">Start your journey</p>
+      <div class="plan-price"><span class="amount">$79</span><span class="period">/month</span></div>
+      <ul class="plan-features">
+        <li>Full gym floor access</li>
+        <li>Locker room & showers</li>
+        <li>Group fitness classes</li>
+        <li>Fitness assessment</li>
+        <li>App & progress tracking</li>
+        <li class="locked">Personal training sessions</li>
+        <li class="locked">Nutrition consultations</li>
+        <li class="locked">Recovery Zone access</li>
+      </ul>
+      <a href="#contact" class="btn-ghost" style="display:block;text-align:center;border-radius:16px;padding:14px">Get Started</a>
+    </div>
+
+    <div class="plan-card featured fade-up d2">
+      <div class="plan-name" style="margin-top:20px">Premium</div>
+      <p style="font-size:13px;color:rgba(212,175,55,.6);margin-top:4px">Most Popular Choice</p>
+      <div class="plan-price"><span class="amount">$149</span><span class="period">/month</span></div>
+      <ul class="plan-features">
+        <li>Everything in Essential</li>
+        <li>4 Personal training sessions</li>
+        <li>Monthly nutrition consult</li>
+        <li>Recovery Zone access</li>
+        <li>Priority class booking</li>
+        <li>Body composition scans</li>
+        <li>Supplement discounts (15%)</li>
+        <li class="locked">Private coaching sessions</li>
+      </ul>
+      <a href="#contact" class="btn-gold" style="display:block;text-align:center;border-radius:16px">Join Premium</a>
+    </div>
+
+    <div class="plan-card fade-up d3">
+      <div class="plan-name">Elite VIP</div>
+      <p style="font-size:13px;color:rgba(247,247,247,.4);margin-top:4px">Unlimited everything</p>
+      <div class="plan-price"><span class="amount">$299</span><span class="period">/month</span></div>
+      <ul class="plan-features">
+        <li>Everything in Premium</li>
+        <li>Unlimited PT sessions</li>
+        <li>Weekly nutrition coaching</li>
+        <li>Private locker</li>
+        <li>Exclusive VIP lounge</li>
+        <li>Supplement discounts (30%)</li>
+        <li>Guest passes (4/month)</li>
+        <li>24/7 coach access</li>
+      </ul>
+      <a href="#contact" class="btn-gold" style="display:block;text-align:center;border-radius:16px;background:linear-gradient(135deg,#888,#D4AF37)">Go Elite</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials" class="section-pad">
+  <div class="eyebrow fade-up"><div class="line"></div><span class="txt">Member Reviews</span></div>
+  <h2 class="section-title fade-up d1">Loved By<br><span class="gold">Thousands</span></h2>
+  <div class="testi-rating fade-up d2">
+    <div class="testi-stars">★★★★★</div>
+    <div class="testi-score">4.9</div>
+    <div class="testi-count">/ 5 &nbsp;·&nbsp; 3,200+ reviews</div>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card fade-up d1">
+      <p class="testi-quote">"I've been a member at 6 different gyms over the years. Aureon is in a different universe. The facilities, the coaches, the community — it's the only gym I'll ever need."</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#C8A030"/><circle cx="23" cy="18" r="10" fill="#8B6020"/><path d="M6 46 Q6 30 23 28 Q40 30 40 46Z" fill="#8B6020"/></svg></div>
+        <div>
+          <div class="testi-name">Ryan Foster</div>
+          <div class="testi-role">Entrepreneur · Miami</div>
+          <div class="testi-stars-sm">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up d2">
+      <p class="testi-quote">"As a competitive runner, I need specialized care. Aureon's coaches understand athletic periodization. My race times improved by 12% within 6 months of joining. Incredible."</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#E08030"/><circle cx="23" cy="18" r="10" fill="#A05020"/><path d="M6 46 Q6 30 23 28 Q40 30 40 46Z" fill="#A05020"/></svg></div>
+        <div>
+          <div class="testi-name">Natalie Cruz</div>
+          <div class="testi-role">Marathon Runner · Brickell</div>
+          <div class="testi-stars-sm">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up d3">
+      <p class="testi-quote">"Between 60-hour work weeks, I needed a gym that maximized every minute. The AI plan Aureon gave me fits my schedule perfectly. Down 28 lbs, up in energy. Worth every dollar."</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#4060A0"/><circle cx="23" cy="18" r="10" fill="#2040A0"/><path d="M6 46 Q6 30 23 28 Q40 30 40 46Z" fill="#2040A0"/></svg></div>
+        <div>
+          <div class="testi-name">Michael Chen</div>
+          <div class="testi-role">Investment Director · Downtown</div>
+          <div class="testi-stars-sm">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up d1">
+      <p class="testi-quote">"Starting my fitness journey at 22 was intimidating. Aureon made me feel welcome, gave me the tools, and coached me like a champion. I'm a completely different person at 24."</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#7040A0"/><circle cx="23" cy="18" r="10" fill="#5020A0"/><path d="M6 46 Q6 30 23 28 Q40 30 40 46Z" fill="#5020A0"/></svg></div>
+        <div>
+          <div class="testi-name">Jordan Lewis</div>
+          <div class="testi-role">Student · Coral Gables</div>
+          <div class="testi-stars-sm">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up d2">
+      <p class="testi-quote">"I joined for the yoga studio and stayed for everything. The Pilates program fixed chronic back pain that 3 years of physio couldn't solve. This place literally changed my quality of life."</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#408040"/><circle cx="23" cy="18" r="10" fill="#286028"/><path d="M6 46 Q6 30 23 28 Q40 30 40 46Z" fill="#286028"/></svg></div>
+        <div>
+          <div class="testi-name">Lisa Park</div>
+          <div class="testi-role">Healthcare Professional</div>
+          <div class="testi-stars-sm">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up d3">
+      <p class="testi-quote">"The VIP membership is expensive. It's also the best money I spend every month. Having a dedicated coach, private locker, and real accountability changed my relationship with fitness forever."</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#D4AF37"/><circle cx="23" cy="18" r="10" fill="#8B7020"/><path d="M6 46 Q6 30 23 28 Q40 30 40 46Z" fill="#8B7020"/></svg></div>
+        <div>
+          <div class="testi-name">Thomas Reyes</div>
+          <div class="testi-role">Attorney · Elite VIP Member</div>
+          <div class="testi-stars-sm">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact" class="section-pad" style="background:var(--charcoal)">
+  <div class="eyebrow fade-up"><div class="line"></div><span class="txt">Book a Tour</span></div>
+  <h2 class="section-title fade-up d1">Visit Us In<br><span class="gold">Miami</span></h2>
+
+  <div class="contact-inner" style="margin-top:56px">
+    <div>
+      <p style="font-size:16px;font-weight:300;color:rgba(247,247,247,.5);line-height:1.9;margin-bottom:40px" class="fade-up d2">Come experience Aureon in person. Our team will walk you through the facility, understand your goals, and build a plan before you leave.</p>
+
+      <div class="contact-info-item fade-up d2">
+        <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div><div class="ci-label">WhatsApp</div><div class="ci-value"><a href="https://wa.me/13055558899">+1 (305) 555-8899</a></div></div>
+      </div>
+      <div class="contact-info-item fade-up d3">
+        <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="ci-label">Email</div><div class="ci-value"><a href="mailto:hello@aureonfitness.com">hello@aureonfitness.com</a></div></div>
+      </div>
+      <div class="contact-info-item fade-up d4">
+        <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="ci-label">Location</div><div class="ci-value">Brickell District<br>Miami, Florida<br>United States</div></div>
+      </div>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px" class="fade-up d5">
+        <div style="background:var(--dark2);border-radius:16px;padding:16px 20px;border:1px solid rgba(212,175,55,.1);text-align:center;flex:1;min-width:100px">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold)">Mon–Fri</div>
+          <div style="font-size:12px;color:rgba(247,247,247,.45)">5:00 AM – 11:00 PM</div>
+        </div>
+        <div style="background:var(--dark2);border-radius:16px;padding:16px 20px;border:1px solid rgba(212,175,55,.1);text-align:center;flex:1;min-width:100px">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold)">Weekends</div>
+          <div style="font-size:12px;color:rgba(247,247,247,.45)">7:00 AM – 9:00 PM</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form fade-up d2">
+      <div class="contact-form-title">Schedule My Visit</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" type="text" placeholder="Your name"></div>
+        <div class="form-group"><label class="form-label">Phone</label><input class="form-input" type="tel" placeholder="+1 (000) 000-0000"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="your@email.com"></div>
+      <div class="form-group">
+        <label class="form-label">Fitness Goal</label>
+        <select class="form-select">
+          <option>Select your primary goal</option>
+          <option>Weight Loss</option>
+          <option>Build Muscle</option>
+          <option>Athletic Performance</option>
+          <option>General Wellness</option>
+          <option>Injury Rehabilitation</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Preferred Visit Time</label><input class="form-input" type="text" placeholder="e.g. Weekday morning"></div>
+      <button class="btn-gold" style="width:100%;justify-content:center;border-radius:16px;font-size:14px" onclick="submitTour(this)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 7V3m8 4V3M3 11h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+        Schedule My Visit
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>AUREON<span>.</span></h3>
+      <p>Miami's most exclusive fitness club. Premium training, world-class facilities, and expert coaches committed to your transformation.</p>
+      <div class="footer-socials">
+        <a href="#" class="footer-social" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" class="footer-social" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+        </a>
+        <a href="#" class="footer-social" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="#" class="footer-social" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#programs">Personal Training</a></li>
+        <li><a href="#programs">Strength Training</a></li>
+        <li><a href="#programs">Yoga Studio</a></li>
+        <li><a href="#programs">Pilates</a></li>
+        <li><a href="#programs">Functional</a></li>
+        <li><a href="#programs">Recovery Zone</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#transformations">Success Stories</a></li>
+        <li><a href="#memberships">Memberships</a></li>
+        <li><a href="#supplements">Supplement Store</a></li>
+        <li><a href="#ai">AI Assessment</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#contact">Book a Tour</a></li>
+        <li><a href="https://wa.me/13055558899">WhatsApp</a></li>
+        <li><a href="mailto:hello@aureonfitness.com">Email Us</a></li>
+        <li><a href="#">Brickell, Miami FL</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Aureon Fitness Club. All rights reserved. Miami, Florida.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── NAV ──
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
+function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+
+// ── HERO SLIDER ──
+let cur = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hdot');
+function goSlide(n) {
+  slides[cur].classList.remove('active');
+  dots[cur].classList.remove('active');
+  cur = n;
+  slides[cur].classList.add('active');
+  dots[cur].classList.add('active');
+}
+setInterval(() => goSlide((cur + 1) % slides.length), 4000);
+
+// ── SCROLL ANIMATIONS ──
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, {threshold: 0.1});
+document.querySelectorAll('.fade-up, .fade-in').forEach(el => obs.observe(el));
+
+// ── AI ASSESSMENT ──
+const plans = {
+  loss: {
+    beginner: {train:'Personal Training + Functional',memb:'Premium Membership',supp:'Whey Protein + Magnesium Recovery',td:'Start with 3x/week PT sessions focused on metabolic conditioning',md:'Includes body composition scans to track your fat loss progress',sd:'Protein to preserve muscle, Magnesium for sleep and recovery'},
+    moderate: {train:'Functional Training + Strength',memb:'Premium Membership',supp:'Whey Protein + Creatine',td:'4x/week HIIT-style functional training with progressive overload',md:'Monthly nutrition consults to optimize your caloric deficit',sd:'Protein for satiety & muscle, Creatine to maintain strength while cutting'},
+    active: {train:'Strength + Personal Training',memb:'Elite VIP Membership',supp:'Performance Bundle',td:'Advanced body recomposition with heavy lifting + cardio blocks',md:'Weekly coaching ensures you break through plateaus faster',sd:'Complete stack for maximum results — all three work synergistically'},
+    athlete: {train:'Strength + Recovery Zone',memb:'Elite VIP Membership',supp:'Performance Bundle',td:'Periodized strength cycles with strategic deload weeks',md:'Private locker and 24/7 coach access for peak flexibility',sd:'Full stack to support volume, recovery, and hormonal balance'},
+  },
+  muscle: {
+    beginner: {train:'Strength Training + Personal Training',memb:'Premium Membership',supp:'Whey Protein + Creatine',td:'Linear progression 3x/week — squat, press, deadlift foundations',md:'4 PT sessions/month to perfect technique before adding load',sd:'Protein targets 1g/lb bodyweight, Creatine adds 5–10% strength output'},
+    moderate: {train:'Strength Training + Functional',memb:'Premium Membership',supp:'Performance Bundle',td:'4x/week upper/lower split with progressive overload tracking',md:'Bi-weekly body scans to confirm you\'re gaining lean mass',sd:'Bundle maximizes protein synthesis, strength, and recovery'},
+    active: {train:'Strength Training + Recovery Zone',memb:'Elite VIP Membership',supp:'Performance Bundle',td:'5-day PPL or Arnold split with coach-monitored form',md:'Unlimited PT access ensures constant progression',sd:'All three supplements are critical at high training volume'},
+    athlete: {train:'Strength Training + PT',memb:'Elite VIP Membership',supp:'Performance Bundle',td:'Advanced periodization: hypertrophy, strength, and deload phases',md:'Weekly nutrition coaching to time macros around training',sd:'Creatine saturates faster at high frequency — bundle is essential'},
+  },
+  perf: {
+    beginner: {train:'Functional Training',memb:'Essential Membership',supp:'Whey Protein',td:'Foundation movement patterns: squat, hinge, push, pull, carry',md:'Group functional classes build fitness and community',sd:'Post-workout protein to accelerate recovery between sessions'},
+    moderate: {train:'Functional + Strength Training',memb:'Premium Membership',supp:'Whey Protein + Creatine',td:'Sport-specific conditioning with strength foundations',md:'Quarterly fitness tests to measure athletic improvement',sd:'Creatine is one of the best-researched performance supplements'},
+    active: {train:'Functional + Personal Training',memb:'Elite VIP Membership',supp:'Performance Bundle',td:'Velocity-based training and sport conditioning protocols',md:'Coach designs athlete-specific periodization cycles',sd:'Full stack supports power output, endurance, and injury prevention'},
+    athlete: {train:'Strength + PT + Recovery Zone',memb:'Elite VIP Membership',supp:'Performance Bundle',td:'Elite sport performance: power, speed, agility, and conditioning',md:'24/7 coach access for competition prep and taper weeks',sd:'Bundle is non-negotiable at competitive training volumes'},
+  },
+  wellness: {
+    beginner: {train:'Yoga Studio + Personal Training',memb:'Essential Membership',supp:'Magnesium Recovery',td:'2x Yoga + 1x PT/week — sustainable habits over intensity',md:'Group classes for community and accountability',sd:'Magnesium reduces cortisol, improves sleep, and combats modern deficiency'},
+    moderate: {train:'Yoga + Pilates Studio',memb:'Essential Membership',supp:'Magnesium Recovery',td:'Pilates for core & posture, Yoga for stress and flexibility',md:'Monthly body composition check-in included',sd:'Better sleep quality multiplies every other wellness effort'},
+    active: {train:'Yoga + Pilates + Recovery Zone',memb:'Premium Membership',supp:'Whey Protein + Magnesium',td:'Active recovery days with yoga/pilates complement strength work',md:'Nutrition consult to align diet with your active lifestyle',sd:'Protein for recovery, Magnesium for parasympathetic nervous system support'},
+    athlete: {train:'Recovery Zone + Yoga + Strength',memb:'Premium Membership',supp:'Performance Bundle',td:'Structured recovery work alongside maintenance training',md:'Bi-weekly body scans to monitor overall health metrics',sd:'Full bundle supports overall health, hormonal balance, and recovery'},
+  }
+};
+
+function runAI() {
+  const goal = document.getElementById('aiGoal').value;
+  const level = document.getElementById('aiLevel').value;
+  if (!goal || !level || !document.getElementById('aiAge').value || !document.getElementById('aiWeight').value) {
+    alert('Please answer all 4 questions to get your personalized plan.');
+    return;
+  }
+  const rec = plans[goal]?.[level] || plans.wellness.moderate;
+  document.getElementById('aiTrainVal').textContent = rec.train;
+  document.getElementById('aiTrainDetail').textContent = rec.td;
+  document.getElementById('aiMembVal').textContent = rec.memb;
+  document.getElementById('aiMembDetail').textContent = rec.md;
+  document.getElementById('aiSuppVal').textContent = rec.supp;
+  document.getElementById('aiSuppDetail').textContent = rec.sd;
+  document.getElementById('aiFormWrap').style.display = 'none';
+  document.getElementById('aiResult').classList.add('show');
+}
+function resetAI() {
+  document.getElementById('aiResult').classList.remove('show');
+  document.getElementById('aiFormWrap').style.display = 'block';
+}
+
+// ── FORM SUBMIT ──
+function submitTour(btn) {
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Visit Scheduled!';
+  btn.style.background = '#2E7D32';
+  setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 3500);
+}
+</script>
+</body>
+</html>
